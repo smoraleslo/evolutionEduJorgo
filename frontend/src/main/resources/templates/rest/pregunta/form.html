@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario Pregunta</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+</head>
+<body>
+	<div class="container mt-4">
+	    <div class="col-sm-6">
+	        <form th:action="@{/pregunta/grabar/REST}" th:object=${pregunta} method="POST">
+	            <div class="card">
+	                <div class="card-header"></div>
+	                <h3 style="text-align: center;">Pregunta</h3>
+	                <div class="card-body"></div>
+					<div class="form-group" hidden>
+	                    <label>ID</label>
+	                    <input th:field="*{id}" type="text" class="form-control"/>
+	                </div>
+	                <div class="form-group">
+	                    <label>ENUNCIADO</label>
+	                    <input th:field="*{enunciado}" id ='enunciado' type="text" class="form-control" required/>
+	                </div>
+					<div class="form-group">
+	                    <label>ACTIVA</label>
+						<select th:field="*{activa}" id="activa" class="form-control">
+							<option th:value="true" th:text="'Activo'"></option>
+							<option th:value="false" th:text="'Desactivada'"></option>
+						</select>
+	                </div>
+					<div class="form-group">
+	                    <label>FORMULARIO</label>
+	                    <select th:field="*{formulario_id}" id="formulario_id" class="form-control">
+						    <option th:each="formulario : ${formularios}" th:value="${formulario.id}" th:text="${formulario.nombre}" ></option>
+						</select>
+	                </div>
+					<div class="form-group">
+	                    <label>SUBDIMENSION</label>
+	                    <select th:field="*{subdimension_id}" id="subdimension_id" class="form-control">
+						    <option th:each="subdimension : ${subdimensiones}" th:value="${subdimension.id}" th:text="${subdimension.nombre}" ></option>
+						</select>
+	                </div>
+	            </div>            
+	                <div class="card-footer">
+	                     <input type="submit" value="Guardar" class="btn btn-success">
+	                </div>
+	            </div>
+	        </form>
+	    </div>
+	</div>
+	<div style="position: fixed; top: 24px; left: 24px;">
+	        <a class="btn btn-danger"  th:href="@{/pregunta/listar/REST}">Atrás</a>
+	</div>
+</body>
+</html>

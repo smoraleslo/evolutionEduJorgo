@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Institución</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .container {
+            transition: all 0.5s ease;
+            display: flex;
+            flex-wrap: nowrap;
+            overflow: hidden;
+			height: 600px;
+        }
+
+        .panel {
+            flex: 1;
+            padding: 2rem;
+            border-radius: 1rem;
+        }
+
+		#formPanel {
+		border-radius: 1rem 0 0 1rem;  /* Borde redondeado solo en las esquinas superiores e inferiores izquierdas */
+		}
+
+		#infoPanel {
+			border-radius: 0 1rem 1rem 0;  /* Borde redondeado solo en las esquinas superiores e inferiores derechas */
+		}
+
+        .icon-button {
+            background-color: transparent;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+            position: absolute;
+            top: 16px;
+            left: 16px; /* Mover la flecha a la esquina superior izquierda */
+        }
+
+        .icon-button:hover {
+            color: #3b82f6;
+        }
+    </style>
+</head>
+
+<body class="flex items-center justify-center min-h-screen relative">
+    <!-- Botón de volver al login -->
+    <button onclick="window.location.href='/auth/login'" class="icon-button">
+        ←
+    </button>
+
+    <!-- Contenedor principal -->
+    <div class="container bg-gray-800 rounded-2xl shadow-xl">
+        <!-- Panel Izquierdo (Formulario) -->
+        <div id="formPanel" class="panel bg-gray-900 flex-[3]">
+            <h2 class="text-3xl font-semibold mb-6">Registrar Institución</h2>
+            <form th:action="@{/auth/registerInstitucion}" th:object=${request} method="POST">
+                <div class="grid grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label for="nombreInstitucion" class="block text-sm mb-2">Nombre de la Institución</label>
+                        <input type="text" id="nombreInstitucion" th:field="*{nombre}" name="nombreInstitucion" class="w-full p-3 rounded bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Nombre de la institución" required>
+                    </div>
+                    <div>
+                        <label for="direccionInstitucion" class="block text-sm mb-2">Dirección</label>
+                        <input type="text" id="direccionInstitucion" th:field="*{direccion}" name="direccionInstitucion" class="w-full p-3 rounded bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Dirección de la institución" required>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label for="telefonoInstitucion" class="block text-sm mb-2">Teléfono</label>
+                        <input type="tel" id="telefonoInstitucion" th:field="*{telefono}" name="telefonoInstitucion" class="w-full p-3 rounded bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Teléfono de la institución" required>
+                    </div>
+                    <div>
+                        <label for="emailInstitucion" class="block text-sm mb-2">Correo Electrónico</label>
+                        <input type="email" id="emailInstitucion" th:field="*{correo}" name="emailInstitucion" class="w-full p-3 rounded bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="ejemplo@institucion.com" required>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label for="rutInstitucion" class="block text-sm mb-2">RBD de la Institución</label>
+                        <input type="text" id="rutInstitucion"  th:field="*{rbd}" name="rutInstitucion" class="w-full p-3 rounded bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="RBD de la institución" required>
+                    </div>
+                    <div>
+                        <label for="SitioWeb" class="block text-sm mb-2">Sitio web de la Institución</label>
+                        <input type="text" id="SitioWeb" th:field="*{sitio_web}"  name="SitioWeb" class="w-full p-3 rounded bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Sitio web" required>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label for="cantidadPersonalDocente" class="block text-sm mb-2">Cantidad estimada de personal</label>
+                        <input type="number" id="cantidadPersonalDocente" th:field="*{cantidad_personal_docente}" name="cantidadPersonalDocente" class="w-full p-3 rounded bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="personal" required>
+                    </div>
+                    <div>
+                        <label for="fechaFundacion" class="block text-sm mb-2">Fecha de Fundacion</label>
+                        <input type="date" id="fechaFundacion" th:field="*{fecha_fundacion}"   name="fechaFundacion" class="w-full p-3 rounded bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Fecha de fundacion" required>
+                    </div>
+                </div>
+				<div class="grid grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label for="tipoInstitucion" class="block text-sm mb-2">Tipo de Institución</label>
+                        <select th:field="*{tipo_institucion_id}" id="tipoInstitucion" class="w-full p-3 rounded bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                            <option th:each="tipo_institucion : ${tiposInstitucion}" th:value="${tipo_institucion.id}" th:text="${tipo_institucion.nombre}"></option>
+                        </select>
+                    </div>
+                    
+                </div>
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg shadow">Registrar Institución</button>
+            </form>
+        </div>
+
+        <!-- Panel Derecho (Información) -->
+        <div id="infoPanel" class="panel bg-gradient-to-br from-blue-600 to-indigo-800 flex flex-col justify-center text-center flex-[1]">
+            <h3 class="text-2xl font-semibold mb-4">Información Importante</h3>
+            <p class="text-gray-200 mb-6">Recuerda que para que se efectúe el registro, un administrador debe aceptar la solicitud de la institución.</p>
+            <p class="text-gray-200 mb-6">¡Gracias por registrar tu institución con nosotros!</p>
+        </div>
+    </div>
+</body>
+
+</html>

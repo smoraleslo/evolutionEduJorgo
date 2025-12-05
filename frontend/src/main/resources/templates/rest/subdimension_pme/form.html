@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario Subdimension PME</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+</head>
+<body>
+	<div class="container mt-4">
+	    <div class="col-sm-6">
+	        <form th:action="@{/subdimension_pme/grabar/REST}" th:object=${subdimension_pme} method="POST">
+	            <div class="card">
+	                <div class="card-header"></div>
+	                <h3 style="text-align: center;">Subdimension PME</h3>
+	                <div class="card-body"></div>
+					<div class="form-group" hidden>
+	                    <label>ID</label>
+	                    <input th:field="*{id}" type="text" class="form-control"/>
+	                </div>                           
+					<div class="form-group">
+	                    <label>NOMBRE</label>
+	                    <input th:field="*{nombre}" id="nombre" type="text" class="form-control"/>
+	                </div>
+					<div class="form-group">
+	                    <label>DIMENSION PME</label>
+	                    <select th:field="*{dimension_pme_id}" id="dimension_pme_id" class="form-control">
+						    <option th:each="dimension_pme : ${dimensiones_pme}" th:value="${dimension_pme.id}" th:text="${dimension_pme.nombre}" ></option>
+						</select>
+	                </div>
+	            </div>            
+	                <div class="card-footer">
+	                     <input type="submit" value="Guardar" class="btn btn-success">
+	                </div>
+	            </div>
+	        </form>
+	    </div>
+	</div>
+	<div style="position: fixed; top: 24px; left: 24px;">
+	        <a class="btn btn-danger"  th:href="@{/subdimension_pme/listar/REST}">Atrás</a>
+	</div>
+</body>
+</html>

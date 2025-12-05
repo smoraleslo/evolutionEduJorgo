@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario NIvel educativo</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+</head>
+<body>
+	<div class="container mt-4">
+	    <div class="col-sm-6">
+	        <form th:action="@{/persona/grabar/REST}" th:object=${persona} method="POST">
+	            <div class="card">
+	                <div class="card-header"></div>
+	                <h3 style="text-align: center;">NIvel educativo</h3>
+	                <div class="card-body"></div>
+					<div class="form-group" hidden>
+	                    <label>ID</label>
+	                    <input th:field="*{id}" type="text" class="form-control"/>
+	                </div>
+	                <div class="form-group">
+	                    <label>NOMBRE</label>
+	                    <input th:field="*{nombre}" id ='nombre' type="text" class="form-control" required/>
+	                </div>
+					<div class="form-group">
+	                    <label>APELLIDO 1</label>
+	                    <input th:field="*{apellido1}" id ='apellido1' type="text" class="form-control" required/>
+	                </div>
+					<div class="form-group">
+	                    <label>APELLIDO 2</label>
+	                    <input th:field="*{apellido2}" id ='apellido2' type="text" class="form-control" required/>
+	                </div>
+					<div class="form-group">
+	                    <label>RUT</label>
+	                    <input th:field="*{rut}" id ='rut' type="text" class="form-control" required/>
+	                </div>
+					<div class="form-group">
+	                    <label>INSTITUCION</label>
+	                    <select th:field="*{institucion_id}" id="institucion_id" class="form-control">
+						    <option th:each="institucion : ${instituciones}" th:value="${institucion.rbd}" th:text="${institucion.nombre}" ></option>
+						</select>
+	                </div>
+					<div class="form-group">
+	                    <label>CARGO</label>
+	                    <select th:field="*{cargo_id}" id="cargo_id" class="form-control">
+						    <option th:each="cargo : ${cargos}" th:value="${cargo.id}" th:text="${cargo.nombre}" ></option>
+						</select>
+	                </div>
+	            </div>            
+	                <div class="card-footer">
+	                     <input type="submit" value="Guardar" class="btn btn-success">
+	                </div>
+	            </div>
+	        </form>
+	    </div>
+	</div>
+	<div style="position: fixed; top: 24px; left: 24px;">
+	        <a class="btn btn-danger"  th:href="@{/persona/listar/REST}">Atrás</a>
+	</div>
+</body>
+</html>

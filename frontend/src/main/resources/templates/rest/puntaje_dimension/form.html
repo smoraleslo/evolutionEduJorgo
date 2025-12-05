@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario Puntaje DImension</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+</head>
+<body>
+	<div class="container mt-4">
+	    <div class="col-sm-6">
+	        <form th:action="@{/puntaje_dimension/grabar/REST}" th:object=${puntaje_dimension} method="POST">
+	            <div class="card">
+	                <div class="card-header"></div>
+	                <h3 style="text-align: center;">Puntaje DImension</h3>
+	                <div class="card-body"></div>
+					<div class="form-group" hidden>
+	                    <label>ID</label>
+	                    <input th:field="*{id}" type="text" class="form-control"/>
+	                </div>
+	                <div class="form-group">
+	                    <label>PUNTAJE</label>
+	                    <input th:field="*{puntaje}" id ='puntaje' type="text" class="form-control" required/>
+	                </div>
+					<div class="form-group">
+	                    <label>PERIODO</label>
+						<input th:field="*{periodo}" id="periodo" type="date" class="form-control" required/>
+	                </div>
+					<div class="form-group">
+	                    <label>REPORTE</label>
+	                    <select th:field="*{reporte_id}" id="reporte_id" class="form-control">
+						    <option th:each="reporte : ${reportes}" th:value="${reporte.id}" th:text="${reporte.id}" ></option>
+						</select>
+	                </div>
+	            </div>            
+	                <div class="card-footer">
+	                     <input type="submit" value="Guardar" class="btn btn-success">
+	                </div>
+	            </div>
+	        </form>
+	    </div>
+	</div>
+	<div style="position: fixed; top: 24px; left: 24px;">
+	        <a class="btn btn-danger"  th:href="@{/puntaje_dimension/listar/REST}">Atrás</a>
+	</div>
+</body>
+</html>

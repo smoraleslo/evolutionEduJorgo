@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pantalla de Login y Registro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .container {
+            transition: all 0.5s ease;
+            display: flex;
+            flex-wrap: nowrap;
+            overflow: hidden;
+        }
+
+        .hidden {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+        }
+
+        .panel {
+            flex: 1;
+            min-width: 50%;
+            transition: all 0.5s ease;
+        }
+
+        .slide-left {
+            transform: translateX(-100%);
+        }
+
+        .slide-right {
+            transform: translateX(100%);
+        }
+    </style>
+</head>
+
+<body class="flex items-center justify-center min-h-screen">
+    <a href="/" class="absolute top-5 left-5 text-white text-3xl hover:text-gray-300 transition">
+        ←
+    </a>
+    
+    <div th:if="${error}" id="error-message" 
+     class="fixed top-5 left-1/2 transform -translate-x-1/2 bg-red-500 text-white px-4 py-2 rounded-lg shadow-lg transition-opacity duration-500">
+    <p th:text="${error}"></p>
+</div>
+
+    
+
+    <div id="mainContainer" class="container mx-auto max-w-4xl bg-gray-800 rounded-2xl shadow-xl flex flex-col md:flex-row overflow-hidden">
+        <!-- Panel Izquierdo (Texto) -->
+        <div id="textPanel"
+            class="panel bg-gradient-to-br from-blue-600 to-indigo-800 p-8 flex flex-col justify-center text-center">
+            <h1 class="text-4xl font-bold mb-4">Bienvenido/a</h1>
+            <p class="text-gray-200 mb-6">Accede a tu cuenta o regístrate para disfrutar de todas nuestras
+                funcionalidades.</p>
+            <button id="toggleButton"
+                class="bg-white text-indigo-800 px-6 py-2 rounded-lg shadow-lg hover:bg-gray-200">¿No tienes cuenta?
+                Regístrate</button>
+        </div>
+
+        <!-- Panel Derecho (Formulario) -->
+        <div id="formPanel" class="panel bg-gray-900 p-8">
+            <!-- Formulario de Login -->
+            <div id="loginPanel" class="">
+                <h2 class="text-3xl font-semibold mb-6">Iniciar Sesión</h2>
+
+                <form th:action="@{/auth/login}" th:object="${loginRequest}" method="POST">
+                    <div class="mb-4">
+                        <label for="emailLogin" class="block text-sm mb-2">Correo Electrónico</label>
+                        <input type="email" th:field="*{email}" id="emailLogin"
+                            class="w-full p-3 rounded bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                            placeholder="ejemplo@correo.com" required>
+                    </div>
+                    <div class="mb-6 relative">
+                        <label for="passwordLogin" class="block text-sm mb-2">Contraseña</label>
+                        <div class="relative">
+                            <input type="password" th:field="*{password}" id="passwordLogin"
+                                class="password-input w-full p-3 pr-10 rounded bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                                placeholder="********" required>
+                            <button type="button"
+                                class="toggle-password absolute inset-y-0 right-3 flex items-center text-white text-xl">
+                                🐸
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit"
+                        class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-3 rounded-lg shadow">Ingresar</button>
+                </form>
+            </div>
+
+            <!-- Formulario de Registro -->
+            <div id="registerPanel" class="hidden">
+                <h2 class="text-3xl font-semibold mb-6">Crear Cuenta</h2>
+                <form th:action="@{/auth/register}" th:object="${registerRequest}" method="POST">
+                    <div class="mb-4">
+                        <label for="institucionId" class="block text-sm mb-2">Institución</label>
+                        <select th:field="*{institucionId}" id="institucionId"
+                            class="w-full p-3 rounded bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option th:each="institucion : ${instituciones}" th:value="${institucion.rbd}"
+                                th:text="${institucion.nombre}"></option>
+                        </select>
+                        <small class="text-gray-400 mt-1 block">
+                            ¿No está tu institución?
+                            <a th:href="@{/auth/registerInstitucion}"
+                                class="text-indigo-400 hover:underline">Regístrala aquí</a>.
+                        </small>
+                    </div>
+                    <div class="mb-4">
+                        <label for="userNameRegister" class="block text-sm mb-2">Nombre de Usuario</label>
+                        <input type="text" th:field="*{username}" id="username"
+                            class="w-full p-3 rounded bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            placeholder="Tu nombre de Usuario" required>
+                    </div>
+                    <div class="mb-4">
+                        <label for="emailRegister" class="block text-sm mb-2">Correo Electrónico</label>
+                        <input type="email" th:field="*{email}" id="emailRegister"
+                            class="w-full p-3 rounded bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            placeholder="ejemplo@correo.com" required>
+                    </div>
+                    <div class="mb-4">
+                        <label for="cargoId" class="block text-sm mb-2">Cargo</label>
+                        <select th:field="*{cargoId}" id="cargoId"
+                            class="w-full p-3 rounded bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option th:each="cargo : ${cargos}" th:value="${cargo.id}" th:text="${cargo.nombre}">
+                            </option>
+                        </select>
+                    </div>
+                    <div class="mb-6 relative">
+                        <label for="passwordRegister" class="block text-sm mb-2">Contraseña</label>
+                        <div class="relative">
+                            <input type="password" th:field="*{password}" id="passwordRegister"
+                                class="password-input w-full p-3 pr-10 rounded bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                placeholder="********" required>
+                            <button type="button"
+                                class="toggle-password absolute inset-y-0 right-3 flex items-center text-white text-xl">
+                                🐸
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit"
+                        class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg shadow">Registrarse</button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const toggleButton = document.getElementById('toggleButton');
+        const loginPanel = document.getElementById('loginPanel');
+        const registerPanel = document.getElementById('registerPanel');
+        const textPanel = document.getElementById('textPanel');
+        const formPanel = document.getElementById('formPanel');
+
+        const isMobile = window.innerWidth < 768;
+
+        let isRegistering = false;
+
+        toggleButton.addEventListener('click', () => {
+            isRegistering = !isRegistering;
+
+            formPanel.classList.remove('slide-left', 'slide-right', 'slide-up', 'slide-down');
+            textPanel.classList.remove('slide-left', 'slide-right', 'slide-up', 'slide-down');
+
+            setTimeout(() => {
+                if (isRegistering) {
+                    loginPanel.classList.add('hidden');
+                    registerPanel.classList.remove('hidden');
+                    toggleButton.textContent = '¿Ya tienes cuenta? Inicia sesión';
+                    if(isMobile){
+                        formPanel.classList.add('slide-up');  // Mueve el formulario hacia la izquierda
+                        textPanel.classList.add('slide-down'); // Mueve el texto hacia la derecha
+                    }
+                    else{
+                        formPanel.classList.add('slide-left');  // Mueve el formulario hacia la izquierda
+                        textPanel.classList.add('slide-right'); // Mueve el texto hacia la derecha
+                    }
+                } else {
+                    registerPanel.classList.add('hidden');
+                    loginPanel.classList.remove('hidden');
+                    toggleButton.textContent = '¿No tienes cuenta? Regístrate';
+                }
+            }, 500);
+        });
+        
+    </script>
+
+<script>
+    setTimeout(function() {
+        let errorDiv = document.getElementById('error-message');
+        if (errorDiv) {
+            errorDiv.style.opacity = '0';
+            setTimeout(() => errorDiv.style.display = 'none', 500); // Esconde después de la animación
+        }
+    }, 4000); // Desaparece después de 4 segundos
+</script>
+
+<script>
+    document.querySelectorAll(".toggle-password").forEach(button => {
+        button.addEventListener("click", function () {
+            const passwordInput = this.previousElementSibling;
+            if (passwordInput.type === "password") {
+                passwordInput.type = "text";
+                this.textContent = "🙈"; // Sapo dormido
+            } else {
+                passwordInput.type = "password";
+                this.textContent = "🐸"; // Sapo normal
+            }
+        });
+    });
+</script>
+
+
+
+</body>
+
+</html>

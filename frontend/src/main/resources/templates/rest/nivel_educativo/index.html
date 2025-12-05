@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mantenedor nivel_educativo API REST</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+</head>
+<body>
+	<div class="container mt-4">
+		<br>
+		<br>
+		<a th:href="@{nuevo/REST}" class="btn btn-primary">Nuevo</a>
+		<br>
+	    <br>
+	    <form class = "form-inline" th:action="@{/nivel_educativo/listar/REST}">
+	    	<div class="form-group mx-sm-3 mb-2">
+	    		<input type ="text" name="key" class ="form-control" id = "key" th:value= "${key}" required>
+	    	</div>
+	    	<input type="submit" class ="btn btn-primary mb-2" value="Filtrar">
+	    	&nbsp;&nbsp;
+	    	<input type="button" class ="btn btn-secondary mb-2" value="Limpiar" onclick="limpiarCampos()">
+	    </form>
+	    <br>
+	    <br>
+	    <table class="table table-sm">
+	        <thead>
+	            <tr>
+	                <th>ID</th>
+	                <th>NOMBRE</th>
+					<th>EDITAR/ELIMINAR</th>
+	            </tr>
+	        </thead>
+	        <tbody>
+	            <tr th:each="nivel_educativo:${niveles_educativos}">
+	                <td th:text="${nivel_educativo.id}">${nivel_educativo.id}</td>
+	                <td th:text="${nivel_educativo.nombre}">${nivel_educativo.nombre}</td>
+	                <td style="white-space: nowrap;">
+						<div class="d-flex">
+	                    <a class="btn btn-warning btn-sm text-white mr-2" th:href="@{/nivel_educativo/editar/REST/}+${nivel_educativo.id}" >Editar</a>
+	                    <a class="btn btn-danger btn-sm text-white"  th:onclick="|fxJSeliminarElemento('nivel_educativo', [[${nivel_educativo.id}]])|"> Eliminar</a>
+						</div>
+	                </td>
+	            </tr>
+	        </tbody>
+	    </table>
+    </div>
+	<script type = "text/javascript">
+		function limpiarCampos(){
+			window.location='/nivel_educativo/listar/REST';
+		}
+	</script>
+	<script src="https://code.jquery.com/jquery-3.4.1.js"></script>
+	<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+	<script src="/fxJSfuncionesREST.js"></script>
+</body>
+</html>

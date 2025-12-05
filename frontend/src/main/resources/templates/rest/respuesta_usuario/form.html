@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario Respuesta usuario</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+</head>
+<body>
+	<div class="container mt-4">
+	    <div class="col-sm-6">
+	        <form th:action="@{/respuesta_usuario/grabar/REST}" th:object=${respuesta_usuario} method="POST">
+	            <div class="card">
+	                <div class="card-header"></div>
+	                <h3 style="text-align: center;">Respuesta usuario</h3>
+	                <div class="card-body"></div>
+					<div class="form-group" hidden>
+	                    <label>ID</label>
+	                    <input th:field="*{id}" type="text" class="form-control"/>
+	                </div>
+	                <div class="form-group">
+	                    <label>FECHA</label>
+	                    <input th:field="*{fecha}" id="fecha" type="date" class="form-control" required/>
+	                </div>                                  
+					<div class="form-group">
+	                    <label>PERSONA</label>
+	                    <select th:field="*{persona_id}" id="persona_id" class="form-control">
+						    <option th:each="persona : ${personas}" th:value="${persona.id}" th:text="${persona.nombre}" ></option>
+						</select>
+	                </div>
+					<div class="form-group">
+	                    <label>PUNTAJE DIMENSION</label>
+	                    <select th:field="*{puntaje_dimension_id}" id="puntaje_dimension_id" class="form-control">
+						    <option th:each="puntaje_dimension : ${puntajes_dimensiones}" th:value="${puntaje_dimension.id}" th:text="${puntaje_dimension}" ></option>
+						</select>
+	                </div>
+					<div class="form-group">
+	                    <label>FORMULARIO</label>
+	                    <select th:field="*{formulario_id}" id="formulario_id" class="form-control">
+						    <option th:each="formulario : ${formularios}" th:value="${formulario.id}" th:text="${formulario.nombre}" ></option>
+						</select>
+	                </div>
+	            </div>            
+	                <div class="card-footer">
+	                     <input type="submit" value="Guardar" class="btn btn-success">
+	                </div>
+	            </div>
+	        </form>
+	    </div>
+	</div>
+	<div style="position: fixed; top: 24px; left: 24px;">
+	        <a class="btn btn-danger"  th:href="@{/respuesta_usuario/listar/REST}">Atrás</a>
+	</div>
+</body>
+</html>

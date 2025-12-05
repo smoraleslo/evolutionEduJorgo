@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificar Código de Correo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+    <div th:if="${message}" id="info-message" 
+     class="fixed top-5 left-1/2 transform -translate-x-1/2 bg-red-500 text-white px-4 py-2 rounded-lg shadow-lg transition-opacity duration-500">
+    <p th:text="${message}"></p>
+</div>
+
+    <div class="w-full max-w-md bg-gray-800 rounded-2xl shadow-xl p-8">
+        <h1 class="text-3xl font-bold mb-4 text-center">Verificación de Correo</h1>
+        <p class="text-gray-300 mb-6 text-center">
+            Ingresa el código de verificación que hemos enviado a tu correo electrónico.
+        </p>
+
+        <!-- Formulario de verificación -->
+        <form th:action="@{/auth/verify}" th:object="${request}" method="POST">
+            <input type="hidden" th:field="*{email}">
+            <div class="mb-4">
+                <label for="verificationCode" class="block text-sm mb-2">Código de Verificación</label>
+                <input type="text"  th:field="*{verificationCode}" id="verificationCode" class="w-full p-3 rounded bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="XXXXXX" required>
+            </div>
+            <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-3 rounded-lg shadow">Verificar Código</button>
+        </form>
+
+        <!-- Opción para reenviar el código -->
+        <form id="resendForm" action="/auth/resend" method="POST">
+            <input type="hidden" name="email" th:value="${request.email}" />
+            <div class="mt-4 text-center">
+                <p class="text-gray-400 text-sm">¿No recibiste el código?</p>
+                <button type="submit" class="text-blue-400 hover:text-blue-500 text-sm mt-2">
+                    Reenviar Código
+                </button>
+            </div>
+        </form>
+        
+    </div>
+    
+
+    
+
+<script>
+    setTimeout(function() {
+        let errorDiv = document.getElementById('info-message');
+        if (errorDiv) {
+            errorDiv.style.opacity = '0';
+            setTimeout(() => errorDiv.style.display = 'none', 500); // Esconde después de la animación
+        }
+    }, 4000); // Desaparece después de 4 segundos
+</script>
+</body>
+</html>

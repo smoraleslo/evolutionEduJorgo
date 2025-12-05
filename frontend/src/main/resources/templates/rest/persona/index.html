@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mantenedor persona API REST</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+</head>
+<body>
+	<div class="container mt-4">
+		<br>
+		<br>
+		<a th:href="@{nuevo/REST}" class="btn btn-primary">Nuevo</a>
+		<br>
+	    <br>
+	    <form class = "form-inline" th:action="@{/persona/listar/REST}">
+	    	<div class="form-group mx-sm-3 mb-2">
+	    		<input type ="text" name="key" class ="form-control" id = "key" th:value= "${key}" required>
+	    	</div>
+	    	<input type="submit" class ="btn btn-primary mb-2" value="Filtrar">
+	    	&nbsp;&nbsp;
+	    	<input type="button" class ="btn btn-secondary mb-2" value="Limpiar" onclick="limpiarCampos()">
+	    </form>
+	    <br>
+	    <br>
+	    <table class="table table-sm">
+	        <thead>
+	            <tr>
+	                <th>ID</th>
+	                <th>NOMBRE</th>
+					<th>APELLIDO 1</th>
+	                <th>APELLIDO 2</th>
+					<th>RUT</th>
+	                <th>INSTITUCION</th>
+	                <th>CARGO</th>
+					<th>EDITAR/ELIMINAR</th>
+	            </tr>
+	        </thead>
+	        <tbody>
+	            <tr th:each="persona:${personas}">
+	                <td th:text="${persona.id}">${persona.id}</td>
+	                <td th:text="${persona.nombre}">${persona.nombre}</td>
+					<td th:text="${persona.apellido1}">${persona.apellido1}</td>
+	                <td th:text="${persona.apellido2}">${persona.apellido2}</td>
+					<td th:text="${persona.rut}">${persona.rut}</td>
+	                <td th:text="${persona.institucion.nombre}">${persona.institucion.nombre}</td>
+	                <td th:text="${persona.cargo.nombre}">${persona.cargo.nombre}</td>
+	                <td style="white-space: nowrap;">
+						<div class="d-flex">
+	                    <a class="btn btn-warning btn-sm text-white mr-2" th:href="@{/persona/editar/REST/}+${persona.id}" >Editar</a>
+	                    <a class="btn btn-danger btn-sm text-white"  th:onclick="|fxJSeliminarElemento('persona', [[${persona.id}]])|"> Eliminar</a>
+						</div>
+	                </td>
+	            </tr>
+	        </tbody>
+	    </table>
+    </div>
+	<script type = "text/javascript">
+		function limpiarCampos(){
+			window.location='/persona/listar/REST';
+		}
+	</script>
+	<script src="https://code.jquery.com/jquery-3.4.1.js"></script>
+	<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+	<script src="/fxJSfuncionesREST.js"></script>
+</body>
+</html>

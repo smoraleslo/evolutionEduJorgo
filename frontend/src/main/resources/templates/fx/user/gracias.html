@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Gracias!</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f8f9fa;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .message {
+            font-size: 2em;
+            color: #333;
+            opacity: 0;
+            animation: fadeIn 2s ease-in-out forwards;
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+    </style>
+    <script>
+        setTimeout(function() {
+            window.location.href = "/auth/login"; // Cambia la URL de destino
+        }, 5000); // Redirige después de 5 segundos
+    </script>
+</head>
+<body>
+    <div class="message">¡Gracias por tu respuesta! ❤️</div>
+</body>
+</html>

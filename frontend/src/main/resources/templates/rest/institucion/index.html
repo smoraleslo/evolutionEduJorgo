@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mantenedor institucion API REST</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+</head>
+<body>
+	<div class="container mt-4">
+		<br>
+		<br>
+		<a th:href="@{nuevo/REST}" class="btn btn-primary">Nuevo</a>
+		<br>
+	    <br>
+	    <form class = "form-inline" th:action="@{/institucion/listar/REST}">
+	    	<div class="form-group mx-sm-3 mb-2">
+	    		<input type ="text" name="key" class ="form-control" id = "key" th:value= "${key}" required>
+	    	</div>
+	    	<input type="submit" class ="btn btn-primary mb-2" value="Filtrar">
+	    	&nbsp;&nbsp;
+	    	<input type="button" class ="btn btn-secondary mb-2" value="Limpiar" onclick="limpiarCampos()">
+	    </form>
+	    <br>
+	    <br>
+	    <table class="table table-sm">
+	        <thead>
+	            <tr>
+	                <th>RBD</th>
+	                <th>NOMBRE</th>
+					<th>CANTIDAD PERSONAL</th>
+	                <th>FECHA FUNDACION</th>
+					<th>CORREO</th>
+					<th>SITIO WEB</th>
+					<th>DIRECCION</th>
+					<th>ESTADO</th>
+					<th>TELEFONO</th>
+					<th>TIPO INSTITUCION</th>
+					<th>EDITAR/ELIMINAR</th>
+	            </tr>
+	        </thead>
+	        <tbody>
+	            <tr th:each="institucion:${instituciones}">
+	                <td th:text="${institucion.rbd}">${institucion.rbd}</td>
+	                <td th:text="${institucion.nombre}">${institucion.nombre}</td>
+					<td th:text="${institucion.cantidad_personal_docente}">${institucion.cantidad_personal_docente}</td>
+	                <td th:text="${institucion.fecha_fundacion}">${institucion.fecha_fundacion}</td>
+					<td th:text="${institucion.correo}">${institucion.correo}</td>
+					<td th:text="${institucion.sitio_web}">${institucion.sitio_web}</td>
+					<td th:text="${institucion.direccion}">${institucion.direccion}</td>
+					<td th:text="${institucion.estado}">${institucion.estado}</td>
+					<td th:text="${institucion.telefono}">${institucion.telefono}</td>
+					<td th:text="${institucion.tipo_institucion.nombre}">${institucion.tipo_institucion.nombre}</td>
+
+	                <td style="white-space: nowrap;">
+						<div class="d-flex">
+						<a class="btn btn-warning btn-sm text-white mr-2" th:href="@{/institucion/editar/{type}/{rbd}(type='REST', rbd=${institucion.rbd})}">Editar</a>
+						<a class="btn btn-danger btn-sm text-white" th:data-rbd="${institucion.rbd}"onclick="fxJSeliminarInstitucion('institucion', this)">Eliminar</a>
+
+
+
+						</div>
+	                </td>
+	            </tr>
+	        </tbody>
+	    </table>
+    </div>
+	<script type = "text/javascript">
+		function limpiarCampos(){
+			window.location='/institucion/listar/REST';
+		}
+	</script>
+	<script src="https://code.jquery.com/jquery-3.4.1.js"></script>
+	<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+	<script src="/fxJSfuncionesREST.js"></script>
+</body>
+</html>
